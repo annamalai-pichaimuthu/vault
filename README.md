@@ -28,17 +28,10 @@ pip install fastapi uvicorn python-dotenv cryptography python-multipart
 
 ### 3. Configure environment variables
 
-Create a `.env` file in the project root:
-
-```env
-VAULT_MASTER_KEY=<64-character hex string>   # 32-byte AES key
-VAULT_API_KEY=<your-api-key>
-```
-
-To generate a secure master key:
+To generate a secure master keys:
 
 ```bash
-python key.py #to generate VAULT_MASTER_KEY
+python key.py #to generate VAULT_MASTER_KEY & VAULT_API_KEY
 ```
 
 ### 4. Run the service
@@ -61,6 +54,7 @@ x-api-key: <your-api-key>
 ```
 
 Requests from origins not in the allowed list will be rejected with `403 Forbidden`.
+Current the Auth is handle by a flag key called DISABLE_AUTH
 
 ---
 

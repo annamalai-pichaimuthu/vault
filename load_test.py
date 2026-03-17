@@ -40,7 +40,7 @@ from rich.text import Text
 # ──────────────────────────────────────────────
 DEFAULT_BASE_URL = os.getenv("VAULT_BASE_URL", "http://localhost:8000")
 DEFAULT_API_KEY  = os.getenv("VAULT_API_KEY",  "static-test-key")
-DEFAULT_ORIGIN   = os.getenv("VAULT_ORIGIN",   "http://10.0.4.104:8889")
+DEFAULT_ORIGIN   = os.getenv("VAULT_ORIGIN",   "http://localhost:8000")
 
 NUM_SERVICES     = 100
 CONCURRENCY      = 20          # max simultaneous HTTP connections

@@ -3,7 +3,7 @@ from fastapi.responses import JSONResponse
 from fastapi.exceptions import RequestValidationError
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
-from config import API_KEY, VAULT_ALLOWED_ORIGINS
+from config import API_KEY, VAULT_ALLOWED_ORIGINS, DISABLE_AUTH
 from database import init_db
 from routers import secrets, files
 
@@ -64,7 +64,7 @@ async def auth_middleware(request: Request, call_next):
     if VAULT_ALLOWED_ORIGINS and origin and origin not in VAULT_ALLOWED_ORIGINS:
         return JSONResponse(status_code=403, content={"error": "forbidden", "message": "Invalid origin"})
 
-    if request.headers.get("x-api-key") != API_KEY:
+    if request.headers.get("x-api-key") != API_KEY and not DISABLE_AUTH:
         return JSONResponse(status_code=401, content={"error": "unauthorized", "message": "Invalid API key"})
 
     return await call_next(request)
